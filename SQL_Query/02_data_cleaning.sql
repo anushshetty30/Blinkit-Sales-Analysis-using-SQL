@@ -5,6 +5,7 @@
 -- Item_Identifier and Outlet_Identifier together identify a unique product at a specific outlet (composite business key).
 -- Therefore, these two columns are used to check for duplicate product-outlet records.
 -- ===========================================================================================================================
+
 SELECT Item_Identifier, Outlet_Identifier, COUNT(*) AS cnt
 FROM blinkit
 GROUP BY Item_Identifier, Outlet_Identifier
