@@ -25,8 +25,8 @@ Outlet_Size, Outlet_Location_Type, Outlet_Type, Item_Outlet_Sales
 HAVING COUNT(*) > 1;
 
 -- ===========================================================================================================================
--- 2. Handle Missing Values - Check NULL values
--- Check the NULL count for every column
+-- 2. Handle Missing Values - Identify NULL Values
+-- Check the NULL count for each column to identify missing data that requires cleaning or appropriate handling.
 -- ===========================================================================================================================
 
 SELECT 'Item_Identifier' AS columns, COUNT(*) AS NullCount
@@ -100,7 +100,8 @@ FROM blinkit
 WHERE Item_Outlet_Sales IS NULL;
 
 -- ===========================================================================================================================
--- You can also find the NULL values with different query
+-- Alternative Approach
+-- NULL values can also be identified using this alternative query approach.
 -- ===========================================================================================================================
 
 SELECT
