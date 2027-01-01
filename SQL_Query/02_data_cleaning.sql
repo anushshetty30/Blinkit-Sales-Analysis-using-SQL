@@ -1,6 +1,5 @@
 -- ===========================================================================================================================
 -- 1. Find Duplicate Records
--- ===========================================================================================================================
 -- The table does not have a defined Primary Key.
 -- Item_Identifier and Outlet_Identifier together identify a unique product at a specific outlet (composite business key).
 -- Therefore, these two columns are used to check for duplicate product-outlet records.
@@ -25,5 +24,98 @@ GROUP BY Item_Identifier, Item_Weight, Item_Fat_Content, Item_Visibility, Item_T
 Outlet_Size, Outlet_Location_Type, Outlet_Type, Item_Outlet_Sales
 HAVING COUNT(*) > 1;
 
+-- ===========================================================================================================================
+-- 2. Handle Missing Values - Check NULL values
+-- Check the NULL count for every column
+-- ===========================================================================================================================
 
+SELECT 'Item_Identifier' AS columns, COUNT(*) AS NullCount
+FROM blinkit
+WHERE Item_Identifier IS NULL
 
+UNION ALL
+
+SELECT 'Item_Weight', COUNT(*)
+FROM blinkit
+WHERE Item_Weight IS NULL
+
+UNION ALL
+
+SELECT 'Item_Fat_Content', COUNT(*)
+FROM blinkit
+WHERE Item_Fat_Content IS NULL
+
+UNION ALL
+
+SELECT 'Item_Visibility', COUNT(*)
+FROM blinkit
+WHERE Item_Visibility IS NULL
+
+UNION ALL
+
+SELECT 'Item_Type', COUNT(*)
+FROM blinkit
+WHERE Item_Type IS NULL
+
+UNION ALL
+
+SELECT 'Item_MRP', COUNT(*)
+FROM blinkit
+WHERE Item_MRP IS NULL
+
+UNION ALL
+
+SELECT 'Outlet_Identifier', COUNT(*)
+FROM blinkit
+WHERE Outlet_Identifier IS NULL
+
+UNION ALL
+
+SELECT 'Outlet_Establishment_Year', COUNT(*)
+FROM blinkit
+WHERE Outlet_Establishment_Year IS NULL
+
+UNION ALL
+
+SELECT 'Outlet_Size', COUNT(*)
+FROM blinkit
+WHERE Outlet_Size IS NULL
+
+UNION ALL
+
+SELECT 'Outlet_Location_Type', COUNT(*)
+FROM blinkit
+WHERE Outlet_Location_Type IS NULL
+
+UNION ALL
+
+SELECT 'Outlet_Type', COUNT(*)
+FROM blinkit
+WHERE Outlet_Type IS NULL
+
+UNION ALL
+
+SELECT 'Item_Outlet_Sales', COUNT(*)
+FROM blinkit
+WHERE Item_Outlet_Sales IS NULL;
+
+-- ===========================================================================================================================
+-- You can also find the NULL values with different query
+-- ===========================================================================================================================
+
+SELECT
+    SUM(CASE WHEN Item_Identifier IS NULL THEN 1 ELSE 0 END) AS Item_Identifier_Null,
+    SUM(CASE WHEN Item_Weight IS NULL THEN 1 ELSE 0 END) AS Item_Weight_Null,
+    SUM(CASE WHEN Item_Fat_Content IS NULL THEN 1 ELSE 0 END) AS Item_Fat_Content_Null,
+    SUM(CASE WHEN Item_Visibility IS NULL THEN 1 ELSE 0 END) AS Item_Visibility_Null,
+    SUM(CASE WHEN Item_Type IS NULL THEN 1 ELSE 0 END) AS Item_Type_Null,
+    SUM(CASE WHEN Item_MRP IS NULL THEN 1 ELSE 0 END) AS Item_MRP_Null,
+    SUM(CASE WHEN Outlet_Identifier IS NULL THEN 1 ELSE 0 END) AS Outlet_Identifier_Null,
+    SUM(CASE WHEN Outlet_Establishment_Year IS NULL THEN 1 ELSE 0 END) AS Outlet_Establishment_Year_Null,
+    SUM(CASE WHEN Outlet_Size IS NULL THEN 1 ELSE 0 END) AS Outlet_Size_Null,
+    SUM(CASE WHEN Outlet_Location_Type IS NULL THEN 1 ELSE 0 END) AS Outlet_Location_Type_Null,
+    SUM(CASE WHEN Outlet_Type IS NULL THEN 1 ELSE 0 END) AS Outlet_Type_Null,
+    SUM(CASE WHEN Item_Outlet_Sales IS NULL THEN 1 ELSE 0 END) AS Item_Outlet_Sales_Null
+FROM blinkit;
+
+-- ===========================================================================================================================
