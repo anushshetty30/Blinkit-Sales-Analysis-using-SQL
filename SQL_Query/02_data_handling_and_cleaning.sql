@@ -120,3 +120,47 @@ SELECT
 FROM blinkit;
 
 -- ===========================================================================================================================
+-- Data Cleaning and Data Transformation for Item_Weight
+-- For Item_Weight, you should not simply replace NULLs with 0. Weight is a numerical continuous variable.
+-- There is an important point here: Item_Identifier identifies the product. If the same product appears in multiple outlets, its weight should generally be the same.
+-- We can first try to fill missing weights using the same item's known weight.
+-- ===========================================================================================================================
+
+-- Check whether the same Item_Identifier has a known weight
+SELECT
+    Item_Identifier,
+    COUNT(Item_Weight) AS known_weights
+FROM blinkit
+GROUP BY Item_Identifier
+HAVING COUNT(Item_Weight) > 0;
+
+-- Fill missing Item_Weight using the known weight of the same Item_Identifier
+UPDATE blinkit b
+JOIN (
+    SELECT
+        Item_Identifier,
+        MAX(Item_Weight) AS Item_Weight
+    FROM blinkit
+    WHERE Item_Weight IS NOT NULL
+    GROUP BY Item_Identifier
+) x
+ON b.Item_Identifier = x.Item_Identifier
+SET b.Item_Weight = x.Item_Weight
+WHERE b.Item_Weight IS NULL;
+
+-- Alternative Query
+UPDATE blinkit b
+SET Item_Weight = (
+    SELECT MAX(Item_Weight)
+    FROM blinkit b2
+    WHERE b2.Item_Identifier = b.Item_Identifier
+      AND b2.Item_Weight IS NOT NULL
+)
+WHERE b.Item_Weight IS NULL;
+
+-- Check remaining NULL values
+SELECT COUNT(*) AS remaining_nulls
+FROM blinkit
+WHERE Item_Weight IS NULL;
+
+-- We still have NULLs because an entire Item_Identifier has no known weight, so we will use median imputation for those remaining records.
