@@ -163,4 +163,4 @@ SELECT COUNT(*) AS remaining_nulls
 FROM blinkit
 WHERE Item_Weight IS NULL;
 
--- We still have NULLs because an entire Item_Identifier has no known weight, so we will use median imputation for those remaining records.
+-- We still have NULLs because an entire Item_Identifier has no known weight, so we will use Median imputation for those remaining records.
